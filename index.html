@@ -1,0 +1,2289 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytFFLl5Lpcl0PInTsVNvypwcdlP7M5YEK5CVQqHxQq3TTPYWkeMH701JpIa5Yd-Rs/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_ENG_02 = [
+    {
+        question: "The company decided _____ the new policy despite internal resistance.",
+        options: [
+            "to implement",
+            "implementing",
+            "implement",
+            "to be implemented"
+        ],
+        correctAnswer: 0,
+        reasoning: "The verb 'decide' is typically followed by an infinitive (to + base verb) when indicating a chosen action. For example: 'They decided to leave early.' Options B and C are incorrect as 'decide' does not take a gerund or a bare infinitive in this context. Option D, 'to be implemented,' is a passive infinitive, which doesn't fit the active decision-making implied by 'the company decided'."
+    },
+    {
+        question: "She couldn't help _____ at the bizarre spectacle unfolding before her.",
+        options: [
+            "to smile",
+            "smiling",
+            "smile",
+            "have smiled"
+        ],
+        correctAnswer: 1,
+        reasoning: "The idiomatic expression 'can't help' (or 'couldn't help') is always followed by a gerund. It means 'cannot avoid doing something.' For example: 'I can't help feeling nervous.' Options A, C, and D are incorrect as they do not follow this specific idiomatic structure."
+    },
+    {
+        question: "After carefully weighing the pros and cons, they finally managed _____ a consensus.",
+        options: [
+            "reach",
+            "to reach",
+            "reaching",
+            "to have reached"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'manage' is consistently followed by an infinitive (to + base verb) when referring to successfully accomplishing something. For example: 'Despite the storm, we managed to arrive on time.' Options A and C are incorrect. Option D, 'to have reached,' implies an action completed before a point in the past, which is not the primary meaning conveyed by 'managed' in this context of achieving consensus."
+    },
+    {
+        question: "The incessant noise from the construction site kept me from _____ properly.",
+        options: [
+            "to concentrate",
+            "concentrate",
+            "concentrating",
+            "having concentrated"
+        ],
+        correctAnswer: 2,
+        reasoning: "The phrasal verb 'keep (someone) from' is always followed by a gerund. It means 'to prevent someone from doing something.' For example: 'The rain kept us from playing outside.' Options A and B are incorrect. Option D, 'having concentrated,' is a perfect gerund and implies a past action of concentrating, which doesn't fit the ongoing prevention of concentration."
+    },
+    {
+        question: "I would rather _____ quiet than engage in such a heated debate.",
+        options: [
+            "staying",
+            "to stay",
+            "stay",
+            "to have stayed"
+        ],
+        correctAnswer: 2,
+        reasoning: "The phrase 'would rather' is followed by a bare infinitive (the base form of the verb without 'to'). It expresses preference. For example: 'I'd rather go home.' Options A, B, and D are incorrect because they use a gerund, a to-infinitive, or a perfect infinitive, none of which are correct after 'would rather'."
+    },
+    {
+        question: "The witness denied _____ seen the suspect near the crime scene.",
+        options: [
+            "to see",
+            "see",
+            "seeing",
+            "having seen"
+        ],
+        correctAnswer: 3,
+        reasoning: "The verb 'deny' is generally followed by a gerund. To emphasize that the denied action occurred in the past (before the act of denying), a perfect gerund ('having seen') is used. For example: 'He denied having stolen the money.' Options A and B are incorrect. Option C, 'seeing,' implies a more immediate or ongoing denial of seeing, whereas 'having seen' more precisely denotes denying a completed past perception."
+    },
+    {
+        question: "It's imperative that we cease _____ resources on this unproductive venture.",
+        options: [
+            "wasting",
+            "to waste",
+            "waste",
+            "to be wasting"
+        ],
+        correctAnswer: 0,
+        reasoning: "The verb 'cease' can be followed by either a gerund or an infinitive with little change in meaning, but the gerund is often preferred, especially in formal contexts, when referring to stopping an ongoing activity. For example: 'The factory ceased operating' or 'The factory ceased to operate'. 'Wasting' emphasizes the continuous nature of the action being stopped. Option B, 'to waste,' is also grammatically plausible, but 'wasting' fits the nuance of stopping an ongoing, detrimental process more strongly."
+    },
+    {
+        question: "To adequately prepare for the summit, the delegates need _____ briefed on all critical issues.",
+        options: [
+            "to be",
+            "being",
+            "be",
+            "to have been"
+        ],
+        correctAnswer: 0,
+        reasoning: "The verb 'need' followed by a passive infinitive ('to be briefed') correctly indicates that the delegates require someone else to brief them. For example: 'The car needs to be washed.' Options B and C are incorrect. Option D, 'to have been,' is a perfect passive infinitive, which would imply the briefing should have already occurred, but the sentence suggests a current requirement for future preparation."
+    },
+    {
+        question: "The novel is worth _____ for its intricate plot and character development.",
+        options: [
+            "to read",
+            "reading",
+            "read",
+            "to be read"
+        ],
+        correctAnswer: 1,
+        reasoning: "The phrase 'worth' (or 'worthwhile') is always followed by a gerund. It means that something is valuable or beneficial to do. For example: 'The movie is worth watching.' Options A, C, and D are incorrect as they do not follow this fixed idiom."
+    },
+    {
+        question: "He regretted _____ the crucial information during the initial interrogation.",
+        options: [
+            "to omit",
+            "omitting",
+            "omit",
+            "having omitted"
+        ],
+        correctAnswer: 3,
+        reasoning: "The verb 'regret' can be followed by an infinitive (to regret to inform/say) or a gerund. When regretting a past action, a perfect gerund ('having omitted') is used to clearly indicate that the omission happened before the regret. For example: 'She regretted having said those harsh words.' Option B, 'omitting,' implies a more immediate regret, while 'having omitted' more strongly points to a completed action in the past."
+    },
+    {
+        question: "The committee is expected _____ a decision by the end of the fiscal quarter.",
+        options: [
+            "make",
+            "to make",
+            "making",
+            "to be making"
+        ],
+        correctAnswer: 1,
+        reasoning: "The passive construction 'is expected' is followed by an infinitive (to + base verb) to indicate an anticipated action. For example: 'He is expected to arrive soon.' Options A and C are incorrect. Option D, 'to be making,' implies an ongoing action at the time of expectation, which is less precise than simply 'to make' for a future decision."
+    },
+    {
+        question: "She remembers _____ that peculiar antique in her grandmother's attic.",
+        options: [
+            "see",
+            "to see",
+            "seeing",
+            "to have seen"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'remember' followed by a gerund refers to recalling a past event or experience. For example: 'I remember visiting that museum.' 'Seeing' correctly indicates the act of recalling a past visual experience. 'To see' (infinitive) would imply remembering a future obligation (e.g., 'I must remember to see the doctor')."
+    },
+    {
+        question: "Many economists advise _____ in sustainable technologies.",
+        options: [
+            "to invest",
+            "investing",
+            "invest",
+            "to be investing"
+        ],
+        correctAnswer: 1,
+        reasoning: "When 'advise' is used without a direct object (i.e., not advising 'someone'), it is typically followed by a gerund. For example: 'I advise waiting.' If there were an object, it would be 'advise someone to do something' (e.g., 'I advise you to wait'). Options A and C are incorrect. Option D is a continuous infinitive, which doesn't fit the general advice context."
+    },
+    {
+        question: "The manager permitted the employees _____ casual attire on Fridays.",
+        options: [
+            "wear",
+            "wearing",
+            "to wear",
+            "to be wearing"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'permit' when followed by an object (the employees) is succeeded by an infinitive (to + base verb). For example: 'They permitted us to leave early.' If there is no object, 'permit' can be followed by a gerund (e.g., 'They don't permit parking here'). Options A and B are incorrect. Option D implies an ongoing action, which is less appropriate for a general permission."
+    },
+    {
+        question: "Despite repeated warnings, he kept _____ his promises.",
+        options: [
+            "to break",
+            "breaking",
+            "break",
+            "to have broken"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'keep' (meaning 'continue to do something') is always followed by a gerund. For example: 'She kept talking even after the bell rang.' Options A, C, and D are incorrect as they do not follow this grammatical structure."
+    },
+    {
+        question: "The complex machinery needs _____ calibrated regularly for optimal performance.",
+        options: [
+            "to calibrate",
+            "calibrating",
+            "calibrate",
+            "to be calibrating"
+        ],
+        correctAnswer: 1,
+        reasoning: "When 'need' expresses a passive meaning (something needs to be done to the object), it can be followed by a gerund. This is equivalent to 'needs to be calibrated.' For example: 'The car needs washing' (meaning 'The car needs to be washed'). Options A and C would imply the machinery performs the calibration itself. Option D suggests an ongoing passive calibration, which is less direct."
+    },
+    {
+        question: "The board considered _____ the merger with the rival company.",
+        options: [
+            "to approve",
+            "approving",
+            "approve",
+            "to be approved"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'consider' is generally followed by a gerund when discussing a potential action or idea. For example: 'She is considering moving to a new city.' Options A and C are incorrect. Option D is a passive infinitive, which doesn't fit the active deliberation of 'considering'."
+    },
+    {
+        question: "The detective observed the suspect _____ the evidence into a nearby dumpster.",
+        options: [
+            "to discard",
+            "discarding",
+            "discard",
+            "to have discarded"
+        ],
+        correctAnswer: 2,
+        reasoning: "Verbs of perception (like 'observe,' 'see,' 'hear,' 'watch,' 'feel') followed by an object can take either a bare infinitive or a gerund. A bare infinitive ('discard') suggests observing the entire completed action. A gerund ('discarding') would imply observing the action as it was in progress. Given the immediacy of 'into a nearby dumpster,' observing the completed act is often the primary focus. For example: 'I saw him leave the building' (completed action). 'I saw him leaving the building' (in progress). Here, the bare infinitive is preferred for the perception of a definite, completed event."
+    },
+    {
+        question: "She devoted her life to _____ the plight of endangered species.",
+        options: [
+            "to alleviate",
+            "alleviating",
+            "alleviate",
+            "have alleviated"
+        ],
+        correctAnswer: 1,
+        reasoning: "The phrase 'devoted to' uses 'to' as a preposition, not part of an infinitive. Therefore, it must be followed by a gerund. For example: 'He is dedicated to improving the community.' Options A, C, and D are incorrect as they do not follow the structure of a preposition followed by a gerund."
+    },
+    {
+        question: "It's no use _____ over spilled milk; we must find a solution.",
+        options: [
+            "to cry",
+            "crying",
+            "cry",
+            "to have cried"
+        ],
+        correctAnswer: 1,
+        reasoning: "The idiomatic expression 'it's no use' is always followed by a gerund. It means 'it is pointless' or 'there is no benefit in.' For example: 'It's no use arguing with him.' Options A, C, and D are incorrect."
+    },
+    {
+        question: "The complex rules made it difficult for newcomers _____ quickly.",
+        options: [
+            "to adapt",
+            "adapting",
+            "adapt",
+            "to be adapting"
+        ],
+        correctAnswer: 0,
+        reasoning: "When an adjective (like 'difficult') describes the difficulty or ease of an action, it is typically followed by an infinitive. The structure 'make it + adjective + for someone + to-infinitive' is common. For example: 'She finds it easy to learn new languages.' Options B and C are incorrect. Option D, 'to be adapting,' suggests an ongoing process which is less fitting for the general difficulty of adaptation."
+    },
+    {
+        question: "He pretended _____ the instructions, but he was clearly lost.",
+        options: [
+            "understand",
+            "understanding",
+            "to understand",
+            "to have understood"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'pretend' is followed by an infinitive (to + base verb). It indicates feigning an action or state. For example: 'She pretended to be asleep.' Options A and B are incorrect. Option D implies that the understanding was completed in the past, which is a less direct fit for the immediate pretense."
+    },
+    {
+        question: "I distinctly recall _____ that particular clause was ambiguous.",
+        options: [
+            "mention",
+            "to mention",
+            "mentioning",
+            "to have mentioned"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'recall' is followed by a gerund when remembering a past action or event. For example: 'I recall seeing her at the party.' 'Mentioning' correctly refers to the act of remembering the past mention. Options A and B are incorrect. Option D, 'to have mentioned,' is a perfect infinitive, which is less common after 'recall' compared to the gerund for a past action. The gerund here strongly conveys the direct recall of the past act of mentioning."
+    },
+    {
+        question: "The supervisor insisted on _____ the report before the deadline.",
+        options: [
+            "submit",
+            "submitting",
+            "to submit",
+            "to be submitted"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'insist' is followed by the preposition 'on,' which in turn must be followed by a gerund. For example: 'He insisted on paying for the meal.' Options A and C are incorrect. Option D is a passive infinitive, which doesn't fit the active insistence."
+    },
+    {
+        question: "We are looking forward to _____ your esteemed presence at the gala.",
+        options: [
+            "welcome",
+            "to welcome",
+            "welcoming",
+            "have welcomed"
+        ],
+        correctAnswer: 2,
+        reasoning: "The phrasal verb 'look forward to' uses 'to' as a preposition, not as part of an infinitive. Therefore, it must be followed by a gerund. For example: 'I'm looking forward to hearing from you.' Options A, B, and D are incorrect as they do not follow this fixed idiomatic structure."
+    },
+    {
+        question: "They were reluctant _____ additional risks, given their previous failures.",
+        options: [
+            "take",
+            "taking",
+            "to take",
+            "to have taken"
+        ],
+        correctAnswer: 2,
+        reasoning: "Adjectives describing willingness or reluctance (e.g., 'reluctant,' 'eager,' 'willing') are followed by an infinitive (to + base verb). For example: 'She was eager to learn.' Options A and B are incorrect. Option D, 'to have taken,' implies a completed action in the past, which does not fit the present reluctance to undertake future risks."
+    },
+    {
+        question: "The new regulations aim _____ sustainable development.",
+        options: [
+            "promoting",
+            "to promote",
+            "promote",
+            "to be promoting"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'aim' is typically followed by an infinitive (to + base verb) when indicating purpose or objective. For example: 'We aim to provide the best service.' Options A and C are incorrect. Option D, 'to be promoting,' is a continuous infinitive, which doesn't fit the general aim of the regulations as well as the simple infinitive."
+    },
+    {
+        question: "He found himself unable _____ the sheer audacity of the proposal.",
+        options: [
+            "believe",
+            "believing",
+            "to believe",
+            "to be believing"
+        ],
+        correctAnswer: 2,
+        reasoning: "The structure 'unable + to-infinitive' is standard. 'Unable' functions like an adjective describing a state, and such adjectives are often followed by an infinitive to specify what one is unable to do. For example: 'I am unable to attend.' Options A and B are incorrect. Option D, 'to be believing,' is grammatically awkward and semantically less precise for expressing a state of inability."
+    },
+    {
+        question: "The board suggested _____ a detailed feasibility study before proceeding.",
+        options: [
+            "conduct",
+            "to conduct",
+            "conducting",
+            "to be conducting"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'suggest' is followed by a gerund when proposing an action. For example: 'I suggest calling a taxi.' Options A and B are incorrect. Option D, 'to be conducting,' is a continuous infinitive, which doesn't fit the general suggestion of an action."
+    },
+    {
+        question: "They tried _____ the door, but it was jammed shut.",
+        options: [
+            "open",
+            "opening",
+            "to open",
+            "to have opened"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'try' followed by an infinitive means 'to make an effort' or 'to attempt something.' For example: 'I tried to lift the heavy box.' In this context, they made an effort to open the door. 'Trying opening' (gerund) would mean 'experimenting with opening the door to see if it helps a situation,' which is not the meaning here."
+    },
+    {
+        question: "It appears _____ that the system encountered a critical error.",
+        options: [
+            "being",
+            "to be",
+            "be",
+            "to have been"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'appear' is typically followed by an infinitive. 'To be' is the correct form here, indicating a current state or condition that 'appears' to be true. For example: 'He appears to be unwell.' Option A, 'being,' is incorrect. Option C, 'be,' is a bare infinitive, which is not used after 'appear' for this meaning. Option D, 'to have been,' is a perfect infinitive, which would imply the error occurred in the past and is now being observed, but 'to be' more naturally conveys the current appearance of the error."
+    },
+    {
+        question: "He denied _____ involved in the embezzlement scheme.",
+        options: [
+            "to be",
+            "being",
+            "be",
+            "to have been"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'deny' is followed by a gerund. In this case, 'being' is the gerund form of 'to be' and fits the context of denying an involvement. For example: 'She denied being at the scene.' Options A and C are incorrect. Option D, 'to have been,' is a perfect infinitive, which is not used after 'deny' in this way; a perfect gerund 'having been' would be the equivalent past form, but 'being' is common for denying an ongoing state or past involvement."
+    },
+    {
+        question: "We must avoid _____ any hasty conclusions.",
+        options: [
+            "draw",
+            "to draw",
+            "drawing",
+            "to be drawing"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'avoid' is always followed by a gerund. For example: 'He avoided answering my question.' Options A, B, and D are incorrect."
+    },
+    {
+        question: "The children continued _____ even after their parents told them to stop.",
+        options: [
+            "to quarrel",
+            "quarreling",
+            "quarrel",
+            "both a and b"
+        ],
+        correctAnswer: 3,
+        reasoning: "The verb 'continue' can be followed by either a gerund or an infinitive with virtually no change in meaning. Both 'to quarrel' and 'quarreling' are grammatically correct and convey the same sense of ongoing action. For example: 'They continued to work' or 'They continued working.' Therefore, 'both a and b' is the correct choice."
+    },
+    {
+        question: "She resented _____ overlooked for the promotion.",
+        options: [
+            "to be",
+            "being",
+            "be",
+            "to have been"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'resent' is followed by a gerund. In this passive construction, the gerund form of 'to be' is 'being.' So, 'being overlooked' indicates the passive action that she resented. For example: 'He resented being told what to do.' Options A and C are incorrect. Option D, 'to have been,' is a perfect infinitive, which is not used after 'resent' in this structure."
+    },
+    {
+        question: "The police suspect him of _____ sensitive data.",
+        options: [
+            "leak",
+            "to leak",
+            "leaking",
+            "to be leaking"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'suspect' followed by the preposition 'of' always takes a gerund. The structure is 'suspect someone of doing something.' For example: 'They suspected him of stealing the car.' Options A, B, and D are incorrect."
+    },
+    {
+        question: "They debated whether _____ the project entirely or proceed with modifications.",
+        options: [
+            "abandon",
+            "abandoning",
+            "to abandon",
+            "to be abandoning"
+        ],
+        correctAnswer: 2,
+        reasoning: "When asking 'whether to do something,' the infinitive is used. This construction expresses an unresolved choice or decision. For example: 'We discussed whether to go or stay.' Options A, B, and D are incorrect."
+    },
+    {
+        question: "He made an effort _____ the complicated instructions.",
+        options: [
+            "to comprehend",
+            "comprehending",
+            "comprehend",
+            "to have comprehended"
+        ],
+        correctAnswer: 0,
+        reasoning: "The idiom 'make an effort' is followed by an infinitive (to + base verb) to specify the action for which the effort is made. For example: 'She made an effort to finish on time.' Options B and C are incorrect. Option D, 'to have comprehended,' implies completion of the effort in the past, which is less direct than stating the current effort."
+    },
+    {
+        question: "I stopped _____ to the radio when I heard the news.",
+        options: [
+            "listen",
+            "listening",
+            "to listen",
+            "to have listened"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'stop' followed by a gerund means 'to cease an ongoing action.' For example: 'He stopped smoking.' Here, the speaker ceased the act of listening to the radio. 'Stop to listen' (infinitive) would mean 'to interrupt another activity in order to listen,' which is not the primary meaning here as the act of listening itself ceased. Options A and D are incorrect."
+    },
+    {
+        question: "The report failed _____ the root causes of the widespread issue.",
+        options: [
+            "address",
+            "addressing",
+            "to address",
+            "to have addressed"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'fail' is followed by an infinitive (to + base verb). It indicates an inability to achieve something. For example: 'She failed to submit her assignment on time.' Options A and B are incorrect. Option D, 'to have addressed,' implies a failure to complete an action in the past, which is a less direct way of stating the report's deficiency."
+    },
+    {
+        question: "Having been thoroughly prepared, he felt confident _____ the interview.",
+        options: [
+            "facing",
+            "to face",
+            "face",
+            "to be facing"
+        ],
+        correctAnswer: 1,
+        reasoning: "Adjectives describing a feeling or state (e.g., 'confident,' 'happy,' 'sad,' 'afraid') are often followed by an infinitive to specify the reason for or object of that feeling. For example: 'I'm happy to help.' Here, 'confident to face' indicates the action he is confident about undertaking. While 'confident in facing' is also possible, 'confident to face' is a common and direct construction for expressing confidence in performing a future action."
+    },
+    {
+        question: "The new security measures are meant _____ data breaches.",
+        options: [
+            "prevent",
+            "preventing",
+            "to prevent",
+            "to be preventing"
+        ],
+        correctAnswer: 2,
+        reasoning: "The construction 'be meant to' is always followed by an infinitive (to + base verb). It indicates purpose or intention. For example: 'This tool is meant to simplify the task.' Options A and B are incorrect. Option D, 'to be preventing,' is a continuous infinitive, which is less common for general purpose statements."
+    },
+    {
+        question: "She couldn't stand her colleagues _____ her personal space.",
+        options: [
+            "invade",
+            "to invade",
+            "invading",
+            "having invaded"
+        ],
+        correctAnswer: 2,
+        reasoning: "The idiom 'can't stand' (or 'couldn't stand') is followed by a gerund. When an object (her colleagues) is inserted before the gerund, it refers to the action of that object. For example: 'I can't stand people interrupting me.' Options A and B are incorrect. Option D, 'having invaded,' is a perfect gerund and less fitting for an ongoing or recurring nuisance that 'couldn't be stood'."
+    },
+    {
+        question: "The city council proposed _____ new bike lanes throughout the downtown area.",
+        options: [
+            "build",
+            "to build",
+            "building",
+            "to be built"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'propose' can be followed by a gerund, especially when suggesting an action. For example: 'He proposed taking a break.' While 'propose to build' is also grammatically correct (meaning 'intend to build'), 'propose building' is more common when suggesting an activity. Given the options, 'building' functions as the object of 'proposed,' representing the suggested activity."
+    },
+    {
+        question: "He went on _____ about his travel adventures for hours.",
+        options: [
+            "talk",
+            "talking",
+            "to talk",
+            "to have talked"
+        ],
+        correctAnswer: 1,
+        reasoning: "The phrasal verb 'go on' followed by a gerund means 'to continue doing something.' For example: 'She went on working despite the noise.' 'To talk' (infinitive) would imply moving from one activity to another (e.g., 'He finished his speech and went on to talk about future plans'). Here, it's a continuation of the same action. Options A and D are incorrect."
+    },
+    {
+        question: "The children were thrilled _____ the circus performance.",
+        options: [
+            "watch",
+            "watching",
+            "to watch",
+            "to be watching"
+        ],
+        correctAnswer: 2,
+        reasoning: "Adjectives expressing emotion (like 'thrilled,' 'happy,' 'sad,' 'excited') are followed by an infinitive to explain the reason for that emotion. For example: 'We were excited to see the show.' Options A and B are incorrect. Option D, 'to be watching,' implies an ongoing action at the time of thrill, which is less direct than the simple infinitive for a planned event."
+    },
+    {
+        question: "It's essential _____ a clear understanding of the project's objectives.",
+        options: [
+            "have",
+            "having",
+            "to have",
+            "to be having"
+        ],
+        correctAnswer: 2,
+        reasoning: "The impersonal construction 'It's + adjective + infinitive' is standard for expressing necessity or importance. 'It's essential to do something.' For example: 'It's important to listen carefully.' Options A and B are incorrect. Option D, 'to be having,' is a continuous infinitive and less appropriate here."
+    },
+    {
+        question: "Many critics considered the film _____ a masterpiece.",
+        options: [
+            "being",
+            "to be",
+            "be",
+            "to have been"
+        ],
+        correctAnswer: 1,
+        reasoning: "The verb 'consider' can be followed by an object and then 'to be' + complement, expressing an opinion or judgment. For example: 'They considered him to be the best candidate.' While 'consider + gerund' is also possible (e.g., 'consider investing'), when expressing a judgment about a state or quality, 'to be' is the more common and direct construction. Options A and C are incorrect. Option D, 'to have been,' implies the masterpiece status was in the past and is no longer, which is not what 'considered' here intends."
+    },
+    {
+        question: "She helped him _____ his presentation for the conference.",
+        options: [
+            "prepare",
+            "to prepare",
+            "preparing",
+            "both a and b"
+        ],
+        correctAnswer: 3,
+        reasoning: "The verb 'help' can be followed by either a bare infinitive or an infinitive with 'to' with no change in meaning. Both are grammatically correct. For example: 'She helped me wash the dishes' or 'She helped me to wash the dishes.' Therefore, 'both a and b' is the correct choice."
+    },
+    {
+        question: "The company risks _____ severe penalties for non-compliance.",
+        options: [
+            "incur",
+            "to incur",
+            "incurring",
+            "to have incurred"
+        ],
+        correctAnswer: 2,
+        reasoning: "The verb 'risk' is always followed by a gerund. It means 'to put something at risk of doing something.' For example: 'You risk losing your money if you gamble.' Options A, B, and D are incorrect."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Gerund and Infinitive ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-ENG-02';
+let quizData = quizData_WCW_ENG_02;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-ENG-02', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-ENG-02', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-ENG-02', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_ENG_02;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_ENG_02;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_ENG_02[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_ENG_02.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
